@@ -1,7 +1,10 @@
+
 const contactForm = document.getElementById("contactForm");
 const formMessage = document.getElementById("formMessage");
 const menuToggle = document.getElementById("menuToggle");
 const siteNav = document.getElementById("siteNav");
+
+const WORKER_URL = "https://small-forest-d4e1.kvartiragerman.workers.dev/";
 
 // Мобильное меню
 if (menuToggle && siteNav) {
@@ -21,9 +24,9 @@ if (menuToggle && siteNav) {
     });
 }
 
-// Демонстрационная проверка формы — данные никуда не отправляются.
+// Реальная отправка заявки в Telegram
 if (contactForm && formMessage) {
-    contactForm.addEventListener("submit", function (event) {
+    contactForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const name = document.getElementById("name").value.trim();
@@ -35,9 +38,50 @@ if (contactForm && formMessage) {
             return;
         }
 
-        formMessage.textContent =
-            "Спасибо, " + name + "! Форма проверена. Реальная отправка пока не подключена.";
+        const submitButton = contactForm.querySelector('[type="submit"]');
 
-        contactForm.reset();
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Отправка...";
+        }
+
+        formMessage.textContent = "Отправляем заявку...";
+
+        try {
+            const response = await fetch(WORKER_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: name,
+                    phone: phone,
+                    problem: problem
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.error || "Не удалось отправить заявку.");
+            }
+
+            formMessage.textContent =
+                "Спасибо, " + name + "! Заявка успешно отправлена. Мы скоро свяжемся с тобой.";
+
+            contactForm.reset();
+
+        } catch (error) {
+            console.error("Ошибка отправки заявки:", error);
+
+            formMessage.textContent =
+                "Не удалось отправить заявку. Попробуй ещё раз немного позже.";
+
+        } finally {
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = "Отправить заявку";
+            }
+        }
     });
 }
