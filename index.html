@@ -1,67 +1,76 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Профессиональный ремонт компьютеров и ноутбуков. Диагностика, настройка Windows и обслуживание ПК.">
-    <title>PC MASTER — Ремонт компьютеров</title>
+    <meta name="description" content="PC MASTER — демонстрационный сайт компьютерного сервиса: ремонт ПК и ноутбуков, установка Windows и настройка техники.">
+    <meta name="theme-color" content="#080d18">
+    <title>PC MASTER — Компьютерный сервис</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-
+<body id="top">
 <header class="header">
     <div class="container nav">
-        <a href="#" class="logo">PC<span>MASTER</span></a>
+        <a href="#top" class="logo" aria-label="PC MASTER — на главную">PC<span>MASTER</span><i>.</i></a>
 
-        <nav>
+        <button class="menu-toggle" id="menuToggle" type="button"
+                aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
             <a href="#services">Услуги</a>
-            <a href="#about">О нас</a>
+            <a href="#about">О сервисе</a>
             <a href="#prices">Цены</a>
             <a href="#contact">Контакты</a>
         </nav>
 
-        <a href="#contact" class="nav-button">Оставить заявку</a>
+        <a href="#contact" class="nav-button">Оставить заявку <span>↗</span></a>
     </div>
 </header>
 
 <main>
     <section class="hero">
+        <div class="hero-orb hero-orb-one"></div>
+        <div class="hero-orb hero-orb-two"></div>
         <div class="container hero-content">
             <div class="hero-text">
-                <div class="tag">● КОМПЬЮТЕРНЫЙ СЕРВИС</div>
-
-                <h1>Твой компьютер<br>
-                    <span>заслуживает</span><br>
-                    лучшего
-                </h1>
-
-                <p>
-                    Ремонт, настройка и обслуживание компьютеров
-                    и ноутбуков. Помогаем технике работать быстро
-                    и без проблем.
+                <div class="tag"><span class="tag-dot"></span> КОМПЬЮТЕРНЫЙ СЕРВИС</div>
+                <h1>Технологии должны <span>работать.</span></h1>
+                <p class="hero-description">
+                    Ремонт, настройка и обслуживание компьютеров и ноутбуков.
+                    Помогаем технике работать стабильно, быстро и без лишних проблем.
                 </p>
-
                 <div class="hero-buttons">
-                    <a href="#contact" class="primary-button">Заказать ремонт →</a>
-                    <a href="#services" class="secondary-button">Наши услуги</a>
+                    <a href="#contact" class="primary-button">Обсудить задачу <span>→</span></a>
+                    <a href="#services" class="secondary-button">Посмотреть услуги</a>
                 </div>
-
+                <div class="hero-note">
+                    <span class="note-line"></span>
+                    <span>Внимание к деталям. Понятные решения.</span>
+                </div>
                 <div class="hero-stats">
-                    <div><strong>24/7</strong><small>Приём заявок</small></div>
-                    <div><strong>100%</strong><small>Внимание к деталям</small></div>
-                    <div><strong>0 ₽</strong><small>Заявка на консультацию</small></div>
+                    <div><strong>4</strong><small>направления услуг</small></div>
+                    <div><strong>1:1</strong><small>внимание к задаче</small></div>
+                    <div><strong>0 ₽</strong><small>за обращение</small></div>
                 </div>
             </div>
 
             <div class="hero-visual">
-                <div class="visual-glow"></div>
-                <div class="computer-icon">💻</div>
-                <div class="floating-card">
-                    <span class="status-dot"></span>
-                    Компьютер готов к работе
+                <div class="image-frame">
+                    <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1200&q=85"
+                         alt="Современный компьютер на рабочем столе">
+                    <div class="image-shade"></div>
+                    <div class="image-top-label"><span></span> PC MASTER / TECH SERVICE</div>
+                    <div class="image-bottom-card">
+                        <div class="card-check">✓</div>
+                        <div><strong>Техника под контролем</strong><small>Диагностика · настройка · ремонт</small></div>
+                    </div>
                 </div>
-                <div class="visual-label">PC MASTER / TECH SERVICE</div>
+                <div class="visual-decoration"></div>
             </div>
         </div>
     </section>
@@ -69,38 +78,39 @@
     <section class="services section" id="services">
         <div class="container">
             <div class="section-heading">
-                <span class="eyebrow">ЧТО МЫ ДЕЛАЕМ</span>
-                <h2>Наши услуги</h2>
-                <p>Всё необходимое для стабильной работы твоей техники.</p>
+                <span class="eyebrow">ЧЕМ МОЖЕМ ПОМОЧЬ</span>
+                <h2>Решения для твоей <span>техники.</span></h2>
+                <p>От повседневных неполадок до настройки системы и обслуживания компьютера.</p>
             </div>
 
             <div class="service-grid">
                 <article class="service-card">
-                    <div class="service-icon">🖥️</div>
+                    <div class="service-number">01</div>
+                    <div class="service-icon">⌘</div>
                     <h3>Ремонт ПК</h3>
-                    <p>Поиск неисправностей, замена комплектующих и восстановление компьютеров.</p>
-                    <a href="#contact">Подробнее →</a>
+                    <p>Поиск неисправностей, замена комплектующих и восстановление работоспособности компьютера.</p>
+                    <a href="#contact">Обсудить ремонт <span>↗</span></a>
                 </article>
-
                 <article class="service-card">
-                    <div class="service-icon">💻</div>
+                    <div class="service-number">02</div>
+                    <div class="service-icon">▱</div>
                     <h3>Ремонт ноутбуков</h3>
-                    <p>Диагностика, обслуживание, устранение программных и аппаратных проблем.</p>
-                    <a href="#contact">Подробнее →</a>
+                    <p>Диагностика, обслуживание и решение программных и аппаратных проблем ноутбуков.</p>
+                    <a href="#contact">Обсудить ремонт <span>↗</span></a>
                 </article>
-
                 <article class="service-card">
-                    <div class="service-icon">⚙️</div>
+                    <div class="service-number">03</div>
+                    <div class="service-icon">⌘</div>
                     <h3>Установка Windows</h3>
-                    <p>Установка операционной системы, драйверов и необходимых программ.</p>
-                    <a href="#contact">Подробнее →</a>
+                    <p>Установка и настройка операционной системы, драйверов и необходимых программ.</p>
+                    <a href="#contact">Обсудить установку <span>↗</span></a>
                 </article>
-
                 <article class="service-card">
-                    <div class="service-icon">🚀</div>
+                    <div class="service-number">04</div>
+                    <div class="service-icon">↗</div>
                     <h3>Ускорение ПК</h3>
-                    <p>Оптимизация системы, очистка и настройка для повышения производительности.</p>
-                    <a href="#contact">Подробнее →</a>
+                    <p>Оптимизация системы, очистка и настройка для более комфортной работы.</p>
+                    <a href="#contact">Ускорить компьютер <span>↗</span></a>
                 </article>
             </div>
         </div>
@@ -109,25 +119,24 @@
     <section class="about section" id="about">
         <div class="container about-content">
             <div class="about-visual">
-                <div class="about-icon">🛠️</div>
-                <div class="about-caption">TECHNOLOGY & CARE</div>
+                <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=85"
+                     alt="Рабочее место специалиста по ремонту электроники" loading="lazy">
+                <div class="about-image-caption"><span>PC MASTER</span><small>TECHNOLOGY & CARE</small></div>
             </div>
-
             <div class="about-text">
-                <span class="eyebrow">ПОЧЕМУ PC MASTER</span>
-                <h2>Техника должна<br>работать на тебя</h2>
+                <span class="eyebrow">ПОДХОД PC MASTER</span>
+                <h2>Понятный сервис.<br><span>Продуманный результат.</span></h2>
                 <p>
-                    Мы создали сервис, в котором главное —
-                    качественный подход к каждой задаче.
-                    От простой настройки до сложной диагностики.
+                    Хороший технический сервис начинается с понимания задачи.
+                    Сначала разбираемся в проблеме, затем предлагаем понятный план действий.
                 </p>
-
                 <ul>
-                    <li>✓ Внимательная диагностика</li>
-                    <li>✓ Понятное объяснение проблемы</li>
-                    <li>✓ Согласование стоимости заранее</li>
-                    <li>✓ Индивидуальный подход</li>
+                    <li><span>✓</span> Внимательная диагностика</li>
+                    <li><span>✓</span> Понятное объяснение проблемы</li>
+                    <li><span>✓</span> Согласование стоимости заранее</li>
+                    <li><span>✓</span> Аккуратный подход к технике</li>
                 </ul>
+                <a href="#contact" class="text-link">Задать вопрос <span>→</span></a>
             </div>
         </div>
     </section>
@@ -135,60 +144,38 @@
     <section class="prices section" id="prices">
         <div class="container">
             <div class="section-heading">
-                <span class="eyebrow">ПРОЗРАЧНЫЕ УСЛОВИЯ</span>
-                <h2>Популярные услуги</h2>
-                <p>Демонстрационные цены для нашего макета.</p>
+                <span class="eyebrow">ПОНЯТНЫЕ УСЛОВИЯ</span>
+                <h2>Примеры <span>стоимости.</span></h2>
+                <p>Цены указаны для демонстрации макета и не являются реальным прайс-листом.</p>
             </div>
-
             <div class="price-list">
-                <div class="price-item">
-                    <span>Диагностика компьютера</span>
-                    <strong>от 500 ₽</strong>
-                </div>
-                <div class="price-item">
-                    <span>Установка Windows</span>
-                    <strong>от 1 000 ₽</strong>
-                </div>
-                <div class="price-item">
-                    <span>Чистка от пыли</span>
-                    <strong>от 800 ₽</strong>
-                </div>
-                <div class="price-item">
-                    <span>Оптимизация системы</span>
-                    <strong>от 700 ₽</strong>
-                </div>
+                <div class="price-item"><div><small>01 / ДИАГНОСТИКА</small><span>Диагностика компьютера</span></div><strong>от 500 ₽</strong></div>
+                <div class="price-item"><div><small>02 / СИСТЕМА</small><span>Установка Windows</span></div><strong>от 1 000 ₽</strong></div>
+                <div class="price-item"><div><small>03 / ОБСЛУЖИВАНИЕ</small><span>Чистка от пыли</span></div><strong>от 800 ₽</strong></div>
+                <div class="price-item"><div><small>04 / ОПТИМИЗАЦИЯ</small><span>Оптимизация системы</span></div><strong>от 700 ₽</strong></div>
             </div>
         </div>
     </section>
 
     <section class="contact section" id="contact">
         <div class="container contact-content">
-            <div>
-                <span class="eyebrow">МЫ ГОТОВЫ ПОМОЧЬ</span>
-                <h2>Есть проблема?<br><span>Решим её вместе.</span></h2>
-                <p>Оставь заявку, и мы свяжемся с тобой.</p>
+            <div class="contact-copy">
+                <span class="eyebrow">ЕСТЬ ВОПРОС ИЛИ ЗАДАЧА?</span>
+                <h2>Давай разберёмся <span>вместе.</span></h2>
+                <p>Опиши, что случилось с техникой. Эта демонстрационная форма пока не отправляет данные, но показывает будущий сценарий обращения.</p>
+                <div class="contact-aside"><span class="aside-icon">↳</span><span>Чётко описанная проблема — первый шаг к решению.</span></div>
             </div>
-
             <form class="contact-form" id="contactForm">
-                <label for="name">Твоё имя</label>
-                <input id="name" name="name" type="text"
-                    placeholder="Как к тебе обращаться?" required>
-
-                <label for="phone">Телефон или Telegram</label>
-                <input id="phone" name="phone" type="text"
-                    placeholder="+7 или @username" required>
-
-                <label for="problem">Опиши проблему</label>
-                <textarea id="problem" name="problem"
-                    placeholder="Что случилось с компьютером?"
-                    rows="4" required></textarea>
-
-                <button type="submit" class="primary-button">
-                    Отправить заявку →
-                </button>
-
+                <div class="form-heading"><strong>Расскажи о своей задаче</strong><span>Поля со звёздочкой обязательны</span></div>
+                <label for="name">Твоё имя <i>*</i></label>
+                <input id="name" name="name" type="text" placeholder="Как к тебе обращаться?" autocomplete="name" required>
+                <label for="phone">Телефон или Telegram <i>*</i></label>
+                <input id="phone" name="phone" type="text" placeholder="+7 или @username" required>
+                <label for="problem">Что произошло? <i>*</i></label>
+                <textarea id="problem" name="problem" placeholder="Опиши проблему в нескольких словах..." rows="4" required></textarea>
+                <button type="submit" class="primary-button">Проверить заявку <span>→</span></button>
                 <p class="form-message" id="formMessage" aria-live="polite"></p>
-                <small>Демонстрационная форма. Отправка заявок пока не подключена.</small>
+                <small class="form-disclaimer">Демо-форма: данные никуда не отправляются.</small>
             </form>
         </div>
     </section>
@@ -196,12 +183,11 @@
 
 <footer class="footer">
     <div class="container footer-content">
-        <a href="#" class="logo">PC<span>MASTER</span></a>
+        <a href="#top" class="logo">PC<span>MASTER</span><i>.</i></a>
         <p>© 2026 PC MASTER. Демонстрационный проект.</p>
-        <a href="#top">Наверх ↑</a>
+        <a href="#top" class="back-top">Наверх ↑</a>
     </div>
 </footer>
-
 <script src="script.js"></script>
 </body>
 </html>
